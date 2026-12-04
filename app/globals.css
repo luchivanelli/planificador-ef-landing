@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Paleta de la landing. El índigo es el mismo de la app (Planificador EF), así
+  la landing y la app se sienten un solo producto. La lima y el coral son los
+  acentos "deportivos": pelotas, conos y aros del hero.
+*/
+@theme {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink-950: #050913;
+  --color-ink-900: #0b1220;
+  --color-ink-850: #0f182b;
+  --color-ink-800: #141e35;
+  --color-ink-700: #1f2a47;
+  --color-ink-600: #334164;
+  --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
+  --color-ink-300: #cbd5e1;
+  --color-ink-200: #e2e8f0;
+  --color-ink-100: #f1f5f9;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+
+  --color-lima: #c6f135;
+  --color-lima-fuerte: #a6d40f;
+  --color-coral: #ff7a59;
+  --color-cielo: #38bdf8;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulso: pulso 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulso {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink-950);
+  color-scheme: dark;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-lima);
+  color: var(--color-ink-950);
+}
+
+/* Las secciones quedan debajo de la barra fija al navegar por anclas. */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/*
+  Mientras carga GSAP, el contenido del hero queda oculto para que no "salte"
+  cuando arranca la animación de entrada. La clase la pone un script en el
+  <head> sólo si hay JS y la persona no pidió menos movimiento; GSAP la
+  reemplaza con estilos en línea, y el mismo script la saca a los 2,5 s por si
+  algo falla.
+*/
+.anim-ready [data-hero] {
+  visibility: hidden;
+}
+
+/* Texto con degradé para destacar palabras de los títulos. */
+.texto-degrade {
+  background: linear-gradient(100deg, var(--color-lima) 0%, #e8ff9a 35%, var(--color-brand-300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Grilla tenue de fondo, como las líneas de una cancha. */
+.grilla {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Tarjeta con borde luminoso que sigue al puntero (ver `Spotlight`). */
+.tarjeta {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(148 163 184 / 0.14);
+  background: linear-gradient(180deg, rgb(20 30 53 / 0.85), rgb(11 18 32 / 0.85));
+  isolation: isolate;
+}
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgb(198 241 53 / 0.6),
+    rgb(99 102 241 / 0.4) 40%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  pointer-events: none;
+}
+.tarjeta:hover::before {
+  opacity: 1;
+}
+
+/* Acordeón de preguntas: el ícono gira al abrir. */
+details[open] .icono-faq {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }

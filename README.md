@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Planificador EF · Landing
 
-## Getting Started
+Landing para promocionar [Planificador EF](https://planificador-ef.vercel.app). Next.js 16 + Tailwind 4 + GSAP + Three.js.
 
-First, run the development server:
+## Uso
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # genera la página estática
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuración
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Para qué | Por defecto |
+|---|---|---|
+| `NEXT_PUBLIC_APP_URL` | URL de la app a la que llevan "Crear cuenta" e "Ingresar" | `https://planificador-ef.vercel.app` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Los planes y precios están en `lib/sitio.ts`. Si cambian en la app (`lib/plan/limites.ts`), hay que actualizarlos acá también.
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx`: arma la página con las secciones en orden.
+- `components/secciones/`: cada sección (hero, funciones, recorrido, para quién, planes, preguntas, llamado final, pie). Son componentes de servidor.
+- `components/Animaciones.tsx`: todas las animaciones GSAP. Las secciones marcan qué animar con atributos `data-*` (la lista está en el comentario del archivo).
+- `components/three/`: la escena 3D del hero. Se carga aparte y sólo en el navegador, para que no frene la carga.
+- `components/Navegacion.tsx`: barra fija, menú del celular y botón de registro fijo en el celular.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Rendimiento y accesibilidad
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- La página se genera estática.
+- Three.js se descarga después del contenido, limita la resolución, usa menos objetos en el celular y deja de dibujar cuando el hero no está en pantalla.
+- Con "reducir movimiento" activado en el sistema no hay animaciones y todo queda visible.
+- Las preguntas frecuentes usan `<details>`: funcionan sin JavaScript.
